@@ -1,0 +1,18 @@
+<!doctype html><html><head><style>
+  body{margin:0;background:#0d1117;overflow:hidden}
+  #c{position:absolute;left:0;top:0}
+  .ovl{position:absolute;inset:0;pointer-events:none}
+  #vig{background:radial-gradient(ellipse at 50% 42%, transparent 55%, rgba(5,8,14,.55) 100%)}
+  #txt{display:flex;align-items:center;justify-content:center;flex-direction:column}
+  .cap{font-family:'Arial Black',Arial,sans-serif;font-weight:900;color:#ffd83d;
+       -webkit-text-stroke:3px #10131a;paint-order:stroke fill;
+       text-shadow:0 6px 0 rgba(16,19,26,.9);opacity:0;letter-spacing:.02em}
+  #fade{background:#000;opacity:1}
+</style></head><body>
+<canvas id="c"></canvas>
+<div class="ovl" id="vig"></div>
+<div class="ovl" id="txt"></div>
+<div class="ovl" id="fade"></div>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+<script type="module" src="/web/fight.js"></script>
+</body></html>
