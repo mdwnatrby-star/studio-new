@@ -30,3 +30,14 @@ Needs Google Chrome at /usr/bin/google-chrome (software GL, no GPU needed), ffmp
 - `web/` scene, mouth, look (hair, brows, shirt, camera)
 - `scripts/` render, stills, audio, asset download (itch.io CC0 without login)
 - `out/` sample outputs
+
+## Silent fight scene (web/fight.js)
+Two characters (Superhero_Male + Superhero_Female) face off on a dusk rooftop set: sequenced UAL combat clips (punches, haymaker, hits, roll dodge, K.O.), hit-stop, camera shake, 7 camera cuts, slow-mo, comic captions, vignette. CC0 audio: hits from OpenGameArt "37 Hits/Punches", music "Fast Fight Battle Music Looped", locally synthesized whooshes/boom.
+
+```
+node scripts/cues.mjs                    # writes /tmp/fight_audio_cues.json (impact wall times)
+python3 scripts/make_fight_audio.py      # builds out/fight_mix.wav (downloads SFX/music first: see script header)
+node scripts/render_fight.mjs out/fight.mp4 24 720 1280
+node scripts/fight_probe.mjs /tmp/probe "anim:3.5,6.6,14.4"   # single frames for tuning
+```
+render_fight.mjs is resumable: `--start=N --end=M` renders a chunk and skips frames that already exist in /tmp/frames_fight.
