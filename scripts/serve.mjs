@@ -1,0 +1,4 @@
+import http from 'http'; import {readFileSync,existsSync,statSync} from 'fs'; import {extname,join} from 'path';
+const root=new URL('..',import.meta.url).pathname; const T={'.html':'text/html','.js':'text/javascript','.mjs':'text/javascript','.json':'application/json','.png':'image/png','.gltf':'application/json','.glb':'model/gltf-binary','.bin':'application/octet-stream','.wav':'audio/wav'};
+export function serve(port=8123){return new Promise(r=>{const s=http.createServer((q,res)=>{const p=join(root,decodeURIComponent(q.url.split('?')[0]));if(!p.startsWith(root)||!existsSync(p)||statSync(p).isDirectory()){res.writeHead(404);return res.end();}res.writeHead(200,{'content-type':T[extname(p)]||'application/octet-stream'});res.end(readFileSync(p));}).listen(port,()=>r(s));});}
+if(process.argv[1]===new URL(import.meta.url).pathname) serve().then(()=>console.log('serving'));
